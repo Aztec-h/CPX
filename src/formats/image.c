@@ -15,3 +15,4 @@ int img_to_webp(const char *input, const char *output) {
 
     return result;
 }
+

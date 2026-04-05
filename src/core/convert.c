@@ -1,15 +1,26 @@
 #include "../formats/image.h"
 #include "detect.h"
+#include <stdio.h>
+#include <string.h>
 
-int covert_file(const char *filename, const char *output_format) {
-    File_Type file_type = detect_file_type(filename);
-    switch (file_type) {
-        case FILETYPE_JPEG:
-            return img_to_webp(filename, output_format);
-            break;
-        default:
-            return -1;
+int convert_file(const char *input, const char *output, const char *target_ext) {
+    File_Type fileType = detect_file_type(input);
+
+    if(fileType == FILETYPE_UNKNOWN) {
+        fprintf(stderr, "Error: Unknown input file format.\n");
+        return -1;
     }
 
-    return -1;
+    switch (fileType)
+    {
+    case FILETYPE_JPEG:
+    case FILETYPE_PNG:
+        if (strcmp(target_ext, "webp") == 0) {
+            return img_to_webp(input, output);
+        }
+        break;
+    
+    default:
+        break;
+    }
 }

@@ -15,8 +15,9 @@ int main(int argc, char *argv[]) {
     if (argc < 2) { print_usage(argv[0]); return 1; }
 
     if (strcmp(argv[1], "convert") == 0 && argc >= 4) {
-        // return convert_file(argv[2], argv[3]);
-        return img_to_webp(argv[2], argv[3]);
+        // return convert_file(argv[2], argv[3], argv[4]);
+        // input ouptut target_extension
+        return convert_file(argv[2], argv[3], argv[4]);
     } else if (strcmp(argv[1], "compress") == 0 && argc >= 3) {
         const char *out = argc >= 4 ? argv[3] : NULL;
         // return compress_file(argv[2], out);

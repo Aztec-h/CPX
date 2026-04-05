@@ -5,7 +5,12 @@
 extern "C" {
 #endif
 
-int covert_file(const char *filename, const char *output_format);
+#include "detect.h"
+
+int convert_file(const char *input, const char *output, const char *target_ext);
+
+int handle_image_conversion(const char *input, const char *output);
+int handle_video_extraction(const char *input, const char *output);
 
 #ifdef __cplusplus
 }
