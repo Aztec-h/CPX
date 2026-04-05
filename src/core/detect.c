@@ -66,7 +66,7 @@ File_Type detect_file_type(const char *filename) {
         perror("fopen"); // This will tell you if the path is wrong
         return FILETYPE_UNKNOWN;
     }
-
+    // jumping from beginning to offset bytes
     if (fseek(file, match->offset, SEEK_SET) != 0) {
         fclose(file);
         return FILETYPE_UNKNOWN;
@@ -82,31 +82,31 @@ File_Type detect_file_type(const char *filename) {
     return match->type;
 }
 
-int main(int argc, char *argv[]) {
-    if (argc > 1) {
-        const char *filename = argv[1];
-        if (detect_file_type(filename) != FILETYPE_UNKNOWN) {
-            printf("SUCCESS: '%s' is a valid file type.\n", filename);
-        } else {
-            printf("ERROR: '%s' is an unsupported or invalid file.\n", filename);
-        }
-        return 0;
-    }
+// int main(int argc, char *argv[]) {
+//     if (argc > 1) {
+//         const char *filename = argv[1];
+//         if (detect_file_type(filename) != FILETYPE_UNKNOWN) {
+//             printf("SUCCESS: '%s' is a valid file type.\n", filename);
+//         } else {
+//             printf("ERROR: '%s' is an unsupported or invalid file.\n", filename);
+//         }
+//         return 0;
+//     }
 
-    const char *test_files[] = {"./test_mats/meow.jpeg", "./test_mats/test.exe"};
-    size_t num_tests = sizeof(test_files) / sizeof(test_files[0]);
+//     const char *test_files[] = {"./test_mats/meow.jpeg", "./test_mats/test.exe"};
+//     size_t num_tests = sizeof(test_files) / sizeof(test_files[0]);
 
-    printf("--- Running File Validation Tests ---\n");
-    for (size_t i = 0; i < num_tests; i++) {
-        File_Type result = detect_file_type(test_files[i]);
-        const char *status = (result != FILETYPE_UNKNOWN) ? "PASS" : "FAIL";
+//     printf("--- Running File Validation Tests ---\n");
+//     for (size_t i = 0; i < num_tests; i++) {
+//         File_Type result = detect_file_type(test_files[i]);
+//         const char *status = (result != FILETYPE_UNKNOWN) ? "PASS" : "FAIL";
 
-        printf("[%s] %-25s -> Type: %s\n", 
-            status, 
-            test_files[i], 
-            file_type_to_str(result));
+//         printf("[%s] %-25s -> Type: %s\n", 
+//             status, 
+//             test_files[i], 
+//             file_type_to_str(result));
 
-    }
+//     }
 
-    return 0;
-}
+//     return 0;
+// }

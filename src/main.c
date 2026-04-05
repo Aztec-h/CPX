@@ -22,6 +22,12 @@ int main(int argc, char *argv[]) {
         // return compress_file(argv[2], out);
         return 1;
     }
+    else if (strcmp(argv[1], "--legal") == 0) {
+        printf("CPx v1.0\n");
+        printf("This software uses libwebp (c) 2010 Google Inc.\n");
+        printf("Full license available at: https://github.com\n");
+        return 0;
+    }
 
     print_usage(argv[0]);
     return 1;
