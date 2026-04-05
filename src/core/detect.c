@@ -8,18 +8,21 @@ typedef struct {
     const char *ext;
     unsigned char magic[4]; // Store up to 4 bytes for better detection
     size_t magic_len;
+    long offset;
 } TypeMap;
 
 static const TypeMap TYPE_TABLE[] = {
-    {FILETYPE_JPEG, ".jpg",  {0xFF, 0xD8, 0xFF},       3},
-    {FILETYPE_JPEG, ".jpeg", {0xFF, 0xD8, 0xFF},       3},
-    {FILETYPE_PNG,  ".png",  {0x89, 0x50, 0x4E, 0x47}, 4},
-    {FILETYPE_GIF,  ".gif",  {0x47, 0x49, 0x46},       3},
-    {FILETYPE_PDF,  ".pdf",  {0x25, 0x50, 0x44, 0x46}, 4},
-    {FILETYPE_DOCX, ".docx", {0x50, 0x4B, 0x03, 0x04}, 4},
-    {FILETYPE_PPTX, ".pptx", {0x50, 0x4B, 0x03, 0x04}, 4},
-    {FILETYPE_SVG,  ".svg",  {0x3C, 0x73, 0x76, 0x67}, 4},
-    {FILETYPE_MP3,  ".mp3",  {0x49, 0x44, 0x33},       3}, // ID3 tag
+    {FILETYPE_JPEG, ".jpg",  {0xFF, 0xD8, 0xFF},       3, 0},
+    {FILETYPE_JPEG, ".jpeg", {0xFF, 0xD8, 0xFF},       3, 0},
+    {FILETYPE_PNG,  ".png",  {0x89, 0x50, 0x4E, 0x47}, 4, 0},
+    {FILETYPE_GIF,  ".gif",  {0x47, 0x49, 0x46},       3, 0},
+    {FILETYPE_PDF,  ".pdf",  {0x25, 0x50, 0x44, 0x46}, 4, 0},
+    {FILETYPE_DOCX, ".docx", {0x50, 0x4B, 0x03, 0x04}, 4, 0},
+    {FILETYPE_PPTX, ".pptx", {0x50, 0x4B, 0x03, 0x04}, 4, 0},
+    {FILETYPE_SVG,  ".svg",  {0x3C, 0x73, 0x76, 0x67}, 4, 0},
+    {FILETYPE_MP3,  ".mp3",  {0x49, 0x44, 0x33},       3, 0}, // ID3 tag
+    // MP4 signature 'ftyp' starts at offset 4
+    {FILETYPE_MP4,  ".mp4",  {0x66, 0x74, 0x79, 0x70}, 4, 4},
 };
 
 const char* file_type_to_str(File_Type type) {
@@ -61,6 +64,11 @@ File_Type detect_file_type(const char *filename) {
     FILE *file = fopen(filename, "rb");
     if (!file) {
         perror("fopen"); // This will tell you if the path is wrong
+        return FILETYPE_UNKNOWN;
+    }
+
+    if (fseek(file, match->offset, SEEK_SET) != 0) {
+        fclose(file);
         return FILETYPE_UNKNOWN;
     }
 
